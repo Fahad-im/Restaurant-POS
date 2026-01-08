@@ -1,0 +1,58 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/pos.css' %}">
+<h2>Monthly Sales Report</h2>
+
+<form method="get">
+    Month:
+    <select name="month">
+        {% for m in "123456789101112"|make_list %}
+        <option value="{{ forloop.counter }}"
+            {% if forloop.counter == month %}selected{% endif %}>
+            {{ forloop.counter }}
+        </option>
+        {% endfor %}
+    </select>
+
+    Year:
+    <input type="number" name="year" value="{{ year }}" style="width:80px;">
+    <button type="submit">View</button>
+      <a href="{% url 'billing' %}" class="kitchen-btn">
+        ⬅ Back to Billing
+    </a>
+</form>
+
+<hr>
+
+<p><strong>Month:</strong> {{ month }} / {{ year }}</p>
+<p><strong>Total Bills:</strong> {{ total_bills }}</p>
+<p><strong>Total Sales:</strong> ₹ {{ total_sales }}</p>
+
+<hr>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Bill No</th>
+        <th>Date</th>
+        <th>Table</th>
+        <th>Amount</th>
+        <th>Action</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.bill_no }}</td>
+        <td>{{ order.created_at|date:"d-m-Y" }}</td>
+        <td>{{ order.table.number }}</td>
+        <td>₹ {{ order.total }}</td>
+        <td>
+            <a href="{% url 'reprint_bill' order.id %}">🖨 Reprint</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No bills</td></tr>
+    {% endfor %}
+
+  
+</table> 
+
+ 

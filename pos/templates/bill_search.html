@@ -1,0 +1,43 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/pos.css' %}">
+<h2>Search Bills by Date</h2>
+
+<form method="get">
+    From:
+    <input type="date" name="from_date" value="{{ from_date }}">
+    
+    To:
+    <input type="date" name="to_date" value="{{ to_date }}">
+    
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+{% if orders %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Bill No</th>
+        <th>Date</th>
+        <th>Table</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.bill_no }}</td>
+        <td>{{ order.created_at|date:"d-m-Y h:i A" }}</td>
+        <td>{{ order.table.number }}</td>
+        <td>₹ {{ order.total }}</td>
+        <td>
+            <a href="{% url 'reprint_bill' order.id %}">
+                🖨 Reprint
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No bills found.</p>
+{% endif %}

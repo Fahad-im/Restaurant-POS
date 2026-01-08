@@ -1,0 +1,500 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    padding-bottom: 70px; /* IMPORTANT: space for fixed footer */
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("/static/img/dark-restaurant.jpg") center/cover no-repeat fixed;
+    color: #f5f5f5;
+}
+
+/* ===== MAIN PANEL ===== */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(20,20,20,0.92);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* ===== HEADINGS ===== */
+h2, h3 {
+    color: #f1f1f1;
+    margin-top: 0;
+}
+
+/* ===== TABLE BUTTONS ===== */
+.tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.table-btn {
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+.table-free {
+    background: #2e7d32;
+    color: white;
+}
+
+.table-occupied {
+    background: #b71c1c;
+    color: white;
+}
+
+/* ===== ADD ITEM ===== */
+.add-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+select,
+input[type="number"] {
+    padding: 10px;
+    background: #222;
+    border: 1px solid #555;
+    color: white;
+    border-radius: 6px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    display: inline-flex;
+    align-items: center;
+    
+    gap: 10px;
+    background: #f0ab09;
+    color: black;
+    border: none;
+    padding: 10px 16px;
+    
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.bill-actions {
+    display: flex;
+    flex-direction: row;  
+    gap: 13px;               
+    align-items: center; 
+    margin-top: 2px;  
+}
+
+button:hover {
+    background: #e6b84f;
+}
+
+/* ===== BILL ITEMS ===== */
+.bill-item {
+    border: 1px solid #333;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #1c1c1c;
+}
+
+.bill-item.pending {
+    background: #332a00;
+}
+
+/* ===== TOTALS ===== */
+.totals {
+    border-top: 2px dashed #555;
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+.grand-total {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffd54f;
+}
+
+/* ===== KITCHEN BUTTON ===== */
+.kitchen-btn {
+    display: inline-block;
+    padding: 14px 20px;
+    background: #f0ab09;
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* ================================================= */
+/* ================= FIXED FOOTER ================== */
+/* ================================================= */
+
+.pos-footer {
+    position: fixed;           /* FIXED */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+
+    background: rgba(20,20,20,0.97);
+    border-top: 1px solid #444;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+    box-sizing: border-box;
+
+    font-size: 14px;
+    color: #bbb;
+    z-index: 1000;
+}
+
+.pos-footer a {
+    color: #c89b3c;
+    margin-left: 12px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.pos-footer a:hover {
+    color: #ffd54f;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+    flex: 1;
+}
+
+.footer-center {
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+
+/* ===== REPORT TABLE ===== */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 10px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.report-table th {
+    background: #2a2a2a;
+    color: #ffd54f;
+}
+
+.report-table tr:nth-child(even) {
+    background: #1c1c1c;
+}
+/* ===== MONTHLY / DAILY REPORT PAGE ===== */
+
+h2 {
+    margin-top: 0;
+    color: #ffd54f;
+}
+
+/* FILTER FORM */
+form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+form select,
+form input[type="number"] {
+    padding: 8px 10px;
+    background: #222;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 6px;
+}
+
+form button {
+    background: #c89b3c;
+    color: black;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #e6b84f;
+}
+
+/* SUMMARY TEXT */
+p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+p strong {
+    color: #ffd54f;
+}
+
+/* TABLE STYLING */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background: #2a2a2a;
+    color: #ffd54f;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+table td {
+    padding: 10px;
+    border-top: 1px solid #333;
+    color: #f5f5f5;
+}
+
+table tr:nth-child(even) {
+    background: #202020;
+}
+
+table tr:hover {
+    background: #2a2a2a;
+}
+
+/* REPRINT LINK */
+table a {
+    color: #c89b3c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+table a:hover {
+    color: #ffd54f;
+    text-decoration: underline;
+}
+
+/* EMPTY ROW */
+table td[colspan] {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+/* HR */
+hr {
+    border: none;
+    border-top: 1px dashed #444;
+    margin: 15px 0;
+}
+/* ===== SEARCH BILLS PAGE ===== */
+
+h2 {
+    margin-top: 0;
+    color: #ffd54f;
+}
+
+/* FILTER FORM */
+form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+form input[type="date"] {
+    padding: 8px 10px;
+    background: #222;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 6px;
+}
+
+form button {
+    background: #c89b3c;
+    color: black;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #e6b84f;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th {
+    background: #2a2a2a;
+    color: #ffd54f;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+table td {
+    padding: 10px;
+    border-top: 1px solid #333;
+    color: #f5f5f5;
+}
+
+table tr:nth-child(even) {
+    background: #202020;
+}
+
+table tr:hover {
+    background: #2a2a2a;
+}
+
+/* REPRINT LINK */
+table a {
+    color: #c89b3c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+table a:hover {
+    color: #ffd54f;
+    text-decoration: underline;
+}
+
+/* EMPTY STATE */
+p {
+    color: #bbb;
+    font-size: 15px;
+}
+
+/* HR */
+hr {
+    border: none;
+    border-top: 1px dashed #444;
+    margin: 15px 0;
+}
+/* ===== KITCHEN DASHBOARD ===== */
+
+h2 {
+    margin-top: 0;
+    color: #ffd54f;
+}
+
+/* BACK TO BILLING BUTTON (FLOATING) */
+a[href*="billing"] {
+    background: #4caf50 !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+a[href*="billing"]:hover {
+    background: #66bb6a !important;
+    transform: translateY(-2px);
+}
+
+/* TABLE HEADERS */
+h3 {
+    color: #f5f5f5;
+    margin-bottom: 8px;
+}
+
+/* KITCHEN TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1c1c1c;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* TABLE HEADER */
+table th {
+    background: #2a2a2a;
+    color: #ffd54f;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+/* TABLE CELLS */
+table td {
+    padding: 10px;
+    border-top: 1px solid #333;
+    color: #f5f5f5;
+}
+
+/* PENDING HIGHLIGHT */
+table tr[style*="ffeeba"] {
+    background: #332a00 !important;
+}
+
+/* HOVER EFFECT */
+table tr:hover {
+    background: #2a2a2a;
+}
+
+/* SERVED BUTTON */
+table button {
+    background: #c89b3c;
+    color: black;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+table button:hover {
+    background: #e6b84f;
+}
+
+/* EMPTY STATE */
+p {
+    color: #bbb;
+    font-size: 15px;
+}
+
+/* AUTO REFRESH INDICATOR (OPTIONAL VISUAL) */
+table::after {
+    content: "🔄 Auto refresh every 15 seconds";
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    color: #777;
+    padding: 6px 10px;
+}

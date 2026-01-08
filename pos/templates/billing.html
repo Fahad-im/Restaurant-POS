@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant POS</title>
+
+    <link rel="stylesheet" href="{% static 'css/pos.css' %}">
+</head>
+
+<body>
+
+<!-- ================= MAIN CONTAINER ================= -->
+<div class="container">
+
+    <h2>🍽 Restaurant POS</h2>
+
+    <!-- ================= TABLE SELECTION ================= -->
+    <h3>Select Table</h3>
+
+    <form method="get">
+        <div class="tables">
+            {% for table in tables %}
+            <button
+                type="submit"
+                name="table"
+                value="{{ table.id }}"
+                class="table-btn {% if table.is_occupied %}table-occupied{% else %}table-free{% endif %}">
+                Table {{ table.number }}
+            </button>
+            {% endfor %}
+        </div>
+    </form>
+
+    <hr>
+
+    <!-- ================= ORDER HEADER ================= -->
+    {% if order %}
+        <h3>Order for Table {{ order.table.number }}</h3>
+    {% else %}
+        <p><strong>Please select a table</strong></p>
+    {% endif %}
+
+    <!-- ================= ADD ITEM ================= -->
+    {% if selected_table_id %}
+    <form method="post" class="add-item">
+        {% csrf_token %}
+        <input type="hidden" name="table_id" value="{{ selected_table_id }}">
+
+        <select name="product" required>
+            {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }} - ₹{{ product.price }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="qty" min="1" placeholder="Qty" required>
+
+        <button type="submit" name="add_item">➕ Add</button>
+    </form>
+    {% endif %}
+
+    <hr>
+
+    <!-- ================= BILL ================= -->
+    <h3>Bill</h3>
+
+    {% if cart %}
+        {% for item in cart %}
+        <div class="bill-item {% if item.status == 'PENDING' %}pending{% endif %}">
+            <strong>{{ item.name }}</strong>
+            × {{ item.qty }} = ₹{{ item.total }}
+
+            <div class="bill-actions">
+                {% if not item.kot_printed %}
+                <form method="post" action="{% url 'print_kot_direct' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit">🖨 KOT</button>
+                </form>
+
+                <form method="post" action="{% url 'cancel_item' item.id %}">
+                    {% csrf_token %}
+                    <button class="cancel-btn">❌</button>
+                </form>
+                {% else %}
+                    <span class="kot-done">KOT Printed</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No items added</p>
+    {% endif %}
+
+    <!-- ================= TOTALS ================= -->
+    {% if cart %}
+    <div class="totals">
+        <p>Subtotal: ₹ {{ total_amount }}</p>
+        <p>GST ({{ gst_rate }}%): ₹ {{ gst_amount }}</p>
+
+        <div class="grand-total">
+            Grand Total: ₹ {{ grand_total }}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ================= CLOSE ORDER ================= -->
+    {% if order %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="order_id" value="{{ order.id }}">
+        <button type="submit" name="close_order" class="close-btn">
+            ✅ Close Order
+        </button>
+    </form>
+    {% endif %}
+
+    <hr>
+
+    <!-- ================= KITCHEN LINK ================= -->
+    <a href="{% url 'kitchen' %}" target="_blank" class="kitchen-btn">
+        🍳 Kitchen ({{ kot_count }} Pending)
+    </a>
+
+</div>
+<!-- ================= END CONTAINER ================= -->
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="pos-footer">
+    <div class="footer-left">
+        © <span id="footer-year"></span> MAF Mandhi Restaurant
+    </div>
+
+    <div class="footer-center">
+        <span id="live-date"></span> • <span id="live-time"></span>
+    </div>
+
+    <div class="footer-right">
+        <a href="{% url 'search_bills' %}">Bills</a>
+        <a href="{% url 'daily_sales' %}">Daily</a>
+        <a href="{% url 'monthly_sales' %}">Monthly</a>
+    </div>
+</footer>
+
+<!-- ================= LIVE CLOCK SCRIPT ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function updateClock() {
+        const now = new Date();
+
+        const date = now.toLocaleDateString("en-IN", {
+            weekday: "short",
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+
+        const time = now.toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+
+        document.getElementById("live-date").innerText = date;
+        document.getElementById("live-time").innerText = time;
+        document.getElementById("footer-year").innerText = now.getFullYear();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+});
+</script>
+
+</body>
+</html>

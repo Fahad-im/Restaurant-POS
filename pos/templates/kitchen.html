@@ -1,0 +1,61 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/pos.css' %}">
+<h2>Kitchen Dashboard</h2>
+<a href="{% url 'billing' %}" style="
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 18px;
+    background:#4caf50;
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    border-radius:50px;
+">
+    ⬅ Billing
+</a>
+
+
+{% regroup items by order.table.number as table_list %}
+
+{% for table in table_list %}
+<h3 style="margin-top:20px;">🍽 Table {{ table.grouper }}</h3>
+
+<table border="1" cellpadding="8" width="100%">
+    <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in table.list %}
+    <tr style="{% if item.status == 'PENDING' %}background:#ffeeba{% endif %}">
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>{{ item.status }}</td>
+        <td>
+            {% if item.status != "SERVED" %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <input type="hidden" name="status" value="SERVED">
+                <button >✔ Served</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endfor %}
+
+{% if not items %}
+<p>No pending orders</p>
+{% endif %}
+
+<script>
+setInterval(function () {
+    location.reload();
+}, 15000); // refresh every 15 seconds
+</script>
+

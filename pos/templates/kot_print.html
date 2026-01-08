@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KOT</title>
+    <style>
+        body {
+            font-family: monospace;
+            width: 260px;   /* 58mm thermal */
+        }
+        h3 { text-align: center; margin: 5px 0; }
+        hr { border: 1px dashed #000; }
+    </style>
+</head>
+<body onload="window.print(); window.close();">
+
+<h3>KITCHEN ORDER</h3>
+<hr>
+
+<p><strong>Table:</strong> {{ item.order.table.number }}</p>
+<p><strong>Item:</strong> {{ item.product.name }}</p>
+<p><strong>Qty:</strong> {{ item.qty }}</p>
+
+<hr>
+<p>Status: {{ item.status }}</p>
+<p>{{ item.order.created_at }}</p>
+
+</body>
+</html>
